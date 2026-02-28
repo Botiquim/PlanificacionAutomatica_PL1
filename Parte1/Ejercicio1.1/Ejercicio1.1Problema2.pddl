@@ -1,4 +1,4 @@
-(define (problem CajasyHeridosSecondProblem) (:domain CajasyHeridos)
+(define (problem CajasyHeridosSegundoProblema) (:domain CajasyHeridos)
 (:objects 
     persona1 - persona
     persona2 - persona

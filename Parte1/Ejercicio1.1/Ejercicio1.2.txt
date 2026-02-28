@@ -1,3 +1,7 @@
+SIENDO "d" EL NÚMERO DE DRONES, "r" EL NÚMERO DE CARRIES O PORTADORES (EL CUAL AÚN NO ESTAMOS USANDO), 
+"l" EL NÚMERO DE SALAS O LOCALIZACIONES, "p" EL NÚMERO DE PERSONAS, "c" EL NÚMERO DE CAJAS Y
+"g" EL NÚMERO DE METAS.
+
 python3 ./generarProblema.py -d 1 -r 0 -l 3 -p 3 -c 3 -g 3
 python3 ./generarProblema.py -d 1 -r 0 -l 5 -p 5 -c 5 -g 5
 python3 ./generarProblema.py -d 1 -r 0 -l 8 -p 8 -c 8 -g 8 
@@ -8,11 +12,7 @@ python3 ./generarProblema.py -d 1 -r 0 -l 42 -p 42 -c 42 -g 42 //44.56 SEGUNDOS
 python3 ./generarProblema.py -d 1 -r 0 -l 43 -p 43 -c 43 -g 43 //64.28 SEGUNDOS
 python3 ./generarProblema.py -d 1 -r 0 -l 44 -p 44 -c 44 -g 44 //82.00 SEGUNDOS
 
-Tras probar con varios números, el resultado es 42.
-
-
 planutils run ff Ejercicio1.1.pddl CajasyHeridosProblemaGenerado1_r0_l3_p3_c3_g3_ct2.pddl
 
-SIENDO "d" EL NÚMERO DE DRONES, "r" EL NÚMERO DE CARRIES O PORTADORES (EL CUAL AÚN NO ESTAMOS USANDO), 
-"l" EL NÚMERO DE SALAS O LOCALIZACIONES, "p" EL NÚMERO DE PERSONAS, "c" EL NÚMERO DE CAJAS Y
-"g" EL NÚMERO DE METAS.
+
+Tras probar con varios números, el resultado es 42.
