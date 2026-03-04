@@ -1,4 +1,4 @@
-(define (problem CajasyHeridosProblemaGenerado1_r0_l43_p43_c43_g43_ct2)
+(define (problem CajasyHeridosProblemaGenerado1_r0_l55_p55_c55_g55_ct2)
 (:domain CajasyHeridos)
 (:objects
 	dron1 - dron
@@ -48,6 +48,18 @@
 	loc41 - sala
 	loc42 - sala
 	loc43 - sala
+	loc44 - sala
+	loc45 - sala
+	loc46 - sala
+	loc47 - sala
+	loc48 - sala
+	loc49 - sala
+	loc50 - sala
+	loc51 - sala
+	loc52 - sala
+	loc53 - sala
+	loc54 - sala
+	loc55 - sala
 	caja1 - caja
 	caja2 - caja
 	caja3 - caja
@@ -91,6 +103,18 @@
 	caja41 - caja
 	caja42 - caja
 	caja43 - caja
+	caja44 - caja
+	caja45 - caja
+	caja46 - caja
+	caja47 - caja
+	caja48 - caja
+	caja49 - caja
+	caja50 - caja
+	caja51 - caja
+	caja52 - caja
+	caja53 - caja
+	caja54 - caja
+	caja55 - caja
 	comida - contenido
 	medicina - contenido
 	persona1 - persona
@@ -136,6 +160,18 @@
 	persona41 - persona
 	persona42 - persona
 	persona43 - persona
+	persona44 - persona
+	persona45 - persona
+	persona46 - persona
+	persona47 - persona
+	persona48 - persona
+	persona49 - persona
+	persona50 - persona
+	persona51 - persona
+	persona52 - persona
+	persona53 - persona
+	persona54 - persona
+	persona55 - persona
 )
 (:init
 	(dron-en-sala dron1 depot)
@@ -186,6 +222,18 @@
 	(caja-en-sala caja41 depot)
 	(caja-en-sala caja42 depot)
 	(caja-en-sala caja43 depot)
+	(caja-en-sala caja44 depot)
+	(caja-en-sala caja45 depot)
+	(caja-en-sala caja46 depot)
+	(caja-en-sala caja47 depot)
+	(caja-en-sala caja48 depot)
+	(caja-en-sala caja49 depot)
+	(caja-en-sala caja50 depot)
+	(caja-en-sala caja51 depot)
+	(caja-en-sala caja52 depot)
+	(caja-en-sala caja53 depot)
+	(caja-en-sala caja54 depot)
+	(caja-en-sala caja55 depot)
 	(contenido-en-caja comida caja1)
 	(contenido-en-caja comida caja2)
 	(contenido-en-caja comida caja3)
@@ -201,11 +249,11 @@
 	(contenido-en-caja comida caja13)
 	(contenido-en-caja comida caja14)
 	(contenido-en-caja comida caja15)
-	(contenido-en-caja medicina caja16)
-	(contenido-en-caja medicina caja17)
-	(contenido-en-caja medicina caja18)
-	(contenido-en-caja medicina caja19)
-	(contenido-en-caja medicina caja20)
+	(contenido-en-caja comida caja16)
+	(contenido-en-caja comida caja17)
+	(contenido-en-caja comida caja18)
+	(contenido-en-caja comida caja19)
+	(contenido-en-caja comida caja20)
 	(contenido-en-caja medicina caja21)
 	(contenido-en-caja medicina caja22)
 	(contenido-en-caja medicina caja23)
@@ -229,94 +277,130 @@
 	(contenido-en-caja medicina caja41)
 	(contenido-en-caja medicina caja42)
 	(contenido-en-caja medicina caja43)
-	(persona-en-sala persona1 loc25)
-	(persona-en-sala persona2 loc11)
-	(persona-en-sala persona3 loc34)
-	(persona-en-sala persona4 loc12)
-	(persona-en-sala persona5 loc42)
-	(persona-en-sala persona6 loc15)
-	(persona-en-sala persona7 loc42)
-	(persona-en-sala persona8 loc27)
-	(persona-en-sala persona9 loc13)
-	(persona-en-sala persona10 loc4)
-	(persona-en-sala persona11 loc5)
-	(persona-en-sala persona12 loc4)
-	(persona-en-sala persona13 loc27)
-	(persona-en-sala persona14 loc42)
-	(persona-en-sala persona15 loc30)
-	(persona-en-sala persona16 loc12)
-	(persona-en-sala persona17 loc40)
-	(persona-en-sala persona18 loc4)
-	(persona-en-sala persona19 loc22)
-	(persona-en-sala persona20 loc38)
-	(persona-en-sala persona21 loc16)
-	(persona-en-sala persona22 loc9)
-	(persona-en-sala persona23 loc24)
-	(persona-en-sala persona24 loc18)
-	(persona-en-sala persona25 loc16)
-	(persona-en-sala persona26 loc19)
-	(persona-en-sala persona27 loc34)
-	(persona-en-sala persona28 loc5)
-	(persona-en-sala persona29 loc11)
-	(persona-en-sala persona30 loc24)
-	(persona-en-sala persona31 loc2)
-	(persona-en-sala persona32 loc1)
-	(persona-en-sala persona33 loc13)
-	(persona-en-sala persona34 loc11)
-	(persona-en-sala persona35 loc40)
-	(persona-en-sala persona36 loc14)
-	(persona-en-sala persona37 loc14)
-	(persona-en-sala persona38 loc3)
-	(persona-en-sala persona39 loc30)
-	(persona-en-sala persona40 loc7)
-	(persona-en-sala persona41 loc20)
-	(persona-en-sala persona42 loc7)
-	(persona-en-sala persona43 loc39)
+	(contenido-en-caja medicina caja44)
+	(contenido-en-caja medicina caja45)
+	(contenido-en-caja medicina caja46)
+	(contenido-en-caja medicina caja47)
+	(contenido-en-caja medicina caja48)
+	(contenido-en-caja medicina caja49)
+	(contenido-en-caja medicina caja50)
+	(contenido-en-caja medicina caja51)
+	(contenido-en-caja medicina caja52)
+	(contenido-en-caja medicina caja53)
+	(contenido-en-caja medicina caja54)
+	(contenido-en-caja medicina caja55)
+	(persona-en-sala persona1 loc3)
+	(persona-en-sala persona2 loc15)
+	(persona-en-sala persona3 loc17)
+	(persona-en-sala persona4 loc18)
+	(persona-en-sala persona5 loc15)
+	(persona-en-sala persona6 loc26)
+	(persona-en-sala persona7 loc52)
+	(persona-en-sala persona8 loc41)
+	(persona-en-sala persona9 loc8)
+	(persona-en-sala persona10 loc44)
+	(persona-en-sala persona11 loc48)
+	(persona-en-sala persona12 loc32)
+	(persona-en-sala persona13 loc10)
+	(persona-en-sala persona14 loc15)
+	(persona-en-sala persona15 loc53)
+	(persona-en-sala persona16 loc3)
+	(persona-en-sala persona17 loc35)
+	(persona-en-sala persona18 loc36)
+	(persona-en-sala persona19 loc8)
+	(persona-en-sala persona20 loc11)
+	(persona-en-sala persona21 loc51)
+	(persona-en-sala persona22 loc29)
+	(persona-en-sala persona23 loc4)
+	(persona-en-sala persona24 loc13)
+	(persona-en-sala persona25 loc6)
+	(persona-en-sala persona26 loc43)
+	(persona-en-sala persona27 loc22)
+	(persona-en-sala persona28 loc38)
+	(persona-en-sala persona29 loc10)
+	(persona-en-sala persona30 loc27)
+	(persona-en-sala persona31 loc44)
+	(persona-en-sala persona32 loc29)
+	(persona-en-sala persona33 loc51)
+	(persona-en-sala persona34 loc21)
+	(persona-en-sala persona35 loc26)
+	(persona-en-sala persona36 loc38)
+	(persona-en-sala persona37 loc27)
+	(persona-en-sala persona38 loc6)
+	(persona-en-sala persona39 loc49)
+	(persona-en-sala persona40 loc12)
+	(persona-en-sala persona41 loc41)
+	(persona-en-sala persona42 loc17)
+	(persona-en-sala persona43 loc46)
+	(persona-en-sala persona44 loc10)
+	(persona-en-sala persona45 loc49)
+	(persona-en-sala persona46 loc38)
+	(persona-en-sala persona47 loc48)
+	(persona-en-sala persona48 loc40)
+	(persona-en-sala persona49 loc36)
+	(persona-en-sala persona50 loc36)
+	(persona-en-sala persona51 loc5)
+	(persona-en-sala persona52 loc26)
+	(persona-en-sala persona53 loc40)
+	(persona-en-sala persona54 loc41)
+	(persona-en-sala persona55 loc45)
 )
 (:goal (and
 		(dron-en-sala dron1 depot)
 		(persona-con-contenido persona1 medicina)
-		(persona-con-contenido persona2 comida)
-		(persona-con-contenido persona2 medicina)
 		(persona-con-contenido persona3 medicina)
 		(persona-con-contenido persona4 medicina)
-		(persona-con-contenido persona5 comida)
 		(persona-con-contenido persona5 medicina)
+		(persona-con-contenido persona6 medicina)
+		(persona-con-contenido persona7 medicina)
 		(persona-con-contenido persona8 comida)
-		(persona-con-contenido persona9 comida)
-		(persona-con-contenido persona9 medicina)
+		(persona-con-contenido persona8 medicina)
+		(persona-con-contenido persona10 comida)
+		(persona-con-contenido persona10 medicina)
 		(persona-con-contenido persona11 medicina)
 		(persona-con-contenido persona12 comida)
-		(persona-con-contenido persona12 medicina)
 		(persona-con-contenido persona13 comida)
 		(persona-con-contenido persona13 medicina)
 		(persona-con-contenido persona14 comida)
 		(persona-con-contenido persona14 medicina)
+		(persona-con-contenido persona15 comida)
+		(persona-con-contenido persona15 medicina)
 		(persona-con-contenido persona16 medicina)
 		(persona-con-contenido persona17 medicina)
+		(persona-con-contenido persona18 comida)
+		(persona-con-contenido persona18 medicina)
+		(persona-con-contenido persona19 comida)
 		(persona-con-contenido persona19 medicina)
-		(persona-con-contenido persona20 medicina)
-		(persona-con-contenido persona21 comida)
-		(persona-con-contenido persona21 medicina)
-		(persona-con-contenido persona22 medicina)
 		(persona-con-contenido persona23 comida)
-		(persona-con-contenido persona25 comida)
+		(persona-con-contenido persona24 medicina)
 		(persona-con-contenido persona26 medicina)
-		(persona-con-contenido persona27 medicina)
-		(persona-con-contenido persona28 comida)
-		(persona-con-contenido persona28 medicina)
-		(persona-con-contenido persona29 comida)
+		(persona-con-contenido persona29 medicina)
+		(persona-con-contenido persona31 comida)
 		(persona-con-contenido persona32 medicina)
-		(persona-con-contenido persona33 comida)
-		(persona-con-contenido persona34 medicina)
+		(persona-con-contenido persona33 medicina)
+		(persona-con-contenido persona34 comida)
 		(persona-con-contenido persona35 medicina)
+		(persona-con-contenido persona36 comida)
 		(persona-con-contenido persona37 medicina)
 		(persona-con-contenido persona38 medicina)
 		(persona-con-contenido persona39 medicina)
 		(persona-con-contenido persona40 comida)
-		(persona-con-contenido persona40 medicina)
 		(persona-con-contenido persona41 medicina)
 		(persona-con-contenido persona42 comida)
-		(persona-con-contenido persona42 medicina)
+		(persona-con-contenido persona43 comida)
+		(persona-con-contenido persona44 medicina)
+		(persona-con-contenido persona45 comida)
+		(persona-con-contenido persona45 medicina)
+		(persona-con-contenido persona46 medicina)
+		(persona-con-contenido persona48 comida)
+		(persona-con-contenido persona48 medicina)
+		(persona-con-contenido persona49 medicina)
+		(persona-con-contenido persona50 comida)
+		(persona-con-contenido persona51 comida)
+		(persona-con-contenido persona51 medicina)
+		(persona-con-contenido persona52 comida)
+		(persona-con-contenido persona53 medicina)
+		(persona-con-contenido persona54 medicina)
+		(persona-con-contenido persona55 medicina)
 	))
 )
