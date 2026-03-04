@@ -26,7 +26,7 @@ def setup_content_types(options):
         for x in range(len(content_types) - 1):
             types_after_this = len(content_types) - x - 1
             max_now = crates_left - types_after_this
-            num = random.randint(1, max_now)
+            num = random.randin%, supt(1, max_now)
             num_crates_with_contents.append(num)
             crates_left -= num
         num_crates_with_contents.append(crates_left)
