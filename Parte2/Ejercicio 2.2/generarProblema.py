@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-#EJERCICIO 2.1: Generador de Problemas en Python (Con Transportador y Números)
+# EJERCICIO 2.2: Generador de Problemas en Python (Con Transportador, Números y Costes)
 
 from optparse import OptionParser
 import random
@@ -26,7 +26,7 @@ def setup_content_types(options):
         for x in range(len(content_types) - 1):
             types_after_this = len(content_types) - x - 1
             max_now = crates_left - types_after_this
-            num = random.randin%, supt(1, max_now)
+            num = random.randint(1, max_now)
             num_crates_with_contents.append(num)
             crates_left -= num
         num_crates_with_contents.append(crates_left)
@@ -119,14 +119,14 @@ def main():
     location_coords = setup_location_coords(options)
     need = setup_person_needs(options, crates_with_contents)
 
-    # Cambio en el nombre para diferenciarlo de la primera parte
-    problem_name = "CajasyHeridos_P2_" + str(options.drones) + "_r" + str(options.carriers) + \
+    # Cambio en el nombre para diferenciarlo
+    problem_name = "CajasyHeridos_P2.2_" + str(options.drones) + "_r" + str(options.carriers) + \
                    "_l" + str(options.locations) + "_p" + str(options.persons) + "_c" + str(options.crates) + \
                    "_g" + str(options.goals)
 
     with open(problem_name + ".pddl", 'w') as f:
         f.write("(define (problem " + problem_name + ")\n")
-        f.write("(:domain CajasyHeridosSegundaParte)\n") # <--- Dominio actualizado
+        f.write("(:domain CajasyHeridosSegundaParteApartadoDos)\n") 
         f.write("(:objects\n")
 
         # 1. OBJETOS MODIFICADOS
@@ -154,8 +154,11 @@ def main():
 
         f.write(")\n")
 
-        # 2. ESTADO INICIAL MODIFICADO
+        # 2. ESTADO INICIAL
         f.write("(:init\n")
+
+        # INICIALIZAR COSTE TOTAL A 0
+        f.write("\t(= (costeTotal) 0)\n\n")
 
         for d in dron:
             f.write("\t(dron-en-sala " + d + " depot)\n")
@@ -183,6 +186,13 @@ def main():
             sala_asignada = random.choice(salas_sin_deposito)
             f.write("\t(persona-en-sala " + p + " " + sala_asignada + ")\n")
 
+        f.write("\n\t; --- COSTES DE VUELO ENTRE SALAS ---\n")
+        for i in range(len(sala)):
+            for j in range(len(sala)):
+                if i != j: # Generamos el coste de volar de i a j
+                    coste = flight_cost(location_coords, i, j)
+                    f.write("\t(= (fly-cost " + sala[i] + " " + sala[j] + ") " + str(coste) + ")\n")
+
         f.write(")\n")
 
         # 3. METAS
@@ -199,8 +209,11 @@ def main():
                     f.write("\t\t(persona-con-contenido " + person_name + " " + content_name + ")\n")
 
         f.write("\t))\n")
-        f.write(")\n")
 
+        # 4. MÉTRICA
+        f.write("\n\t(:metric minimize (costeTotal))\n")
+
+        f.write(")\n")
 
 if __name__ == '__main__':
     main()
