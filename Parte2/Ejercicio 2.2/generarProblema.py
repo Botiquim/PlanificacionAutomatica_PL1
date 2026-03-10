@@ -158,7 +158,7 @@ def main():
         f.write("(:init\n")
 
         # INICIALIZAR COSTE TOTAL A 0
-        f.write("\t(= (costeTotal) 0)\n\n")
+        f.write("\t(= (total-cost) 0)\n\n")
 
         for d in dron:
             f.write("\t(dron-en-sala " + d + " depot)\n")
@@ -211,7 +211,7 @@ def main():
         f.write("\t))\n")
 
         # 4. MÉTRICA
-        f.write("\n\t(:metric minimize (costeTotal))\n")
+        f.write("\n\t(:metric minimize (total-cost))\n")
 
         f.write(")\n")
 

@@ -1,0 +1,1 @@
+python3 generarProblema.py -d 2 -r 2 -l 3 -p 2 -c 4 -g 2
