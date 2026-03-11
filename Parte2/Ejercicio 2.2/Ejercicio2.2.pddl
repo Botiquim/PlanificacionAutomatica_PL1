@@ -8,14 +8,13 @@
 
 (:predicates 
     (caja-en-sala ?c - caja ?s - sala)
-    (caja-en-brazo ?c - caja ?b - brazo)
+    (caja-en-dron ?c - caja ?d - dron)
     (caja-en-transportador ?c - caja ?t - transportador)
     (persona-con-contenido ?p - persona ?co - contenido)
     (contenido-en-caja ?co - contenido ?c - caja)
-    (brazo-libre ?b - brazo)
+    (dron-libre ?d - dron)
     (dron-en-sala ?d - dron ?s - sala)   
     (persona-en-sala ?p - persona ?s - sala)
-    (brazo-de-dron ?b - brazo ?d - dron)
     (transportador-en-sala ?t - transportador ?s - sala)
     (siguiente ?numA ?numB - num)
     (cajas-en-transportador ?t - transportador ?n - num)
@@ -45,27 +44,27 @@
 
 
 (:action poner-caja-en-transportador
-    :parameters (?c - caja ?t - transportador ?b - brazo ?d - dron ?s - sala ?nActual - num ?nSiguiente - num)
-    :precondition (and (dron-en-sala ?d ?s) (transportador-en-sala ?t ?s) (caja-en-brazo ?c ?b) (brazo-de-dron ?b ?d) (cajas-en-transportador ?t ?nActual) (siguiente ?nActual ?nSiguiente))
-    :effect (and (not (caja-en-brazo ?c ?b)) (brazo-libre ?b) (caja-en-transportador ?c ?t) (not (cajas-en-transportador ?t ?nActual)) (cajas-en-transportador ?t ?nSiguiente) (increase (total-cost) 1))
+    :parameters (?c - caja ?t - transportador ?d - dron ?s - sala ?nActual - num ?nSiguiente - num)
+    :precondition (and (dron-en-sala ?d ?s) (transportador-en-sala ?t ?s) (caja-en-dron ?c ?d) (cajas-en-transportador ?t ?nActual) (siguiente ?nActual ?nSiguiente))
+    :effect (and (not (caja-en-dron ?c ?d)) (caja-en-transportador ?c ?t) (not (cajas-en-transportador ?t ?nActual)) (cajas-en-transportador ?t ?nSiguiente) (increase (total-cost) 1))
 )
 
 (:action coger-caja-del-transportador
-    :parameters (?c - caja ?t - transportador ?b - brazo ?d - dron ?s - sala ?nAnterior - num ?nActual - num)
-    :precondition (and (dron-en-sala ?d ?s) (transportador-en-sala ?t ?s) (caja-en-transportador ?c ?t) (brazo-libre ?b) (brazo-de-dron ?b ?d) (cajas-en-transportador ?t ?nActual) (siguiente ?nAnterior ?nActual) )
-    :effect (and (not (caja-en-transportador ?c ?t)) (not (brazo-libre ?b)) (caja-en-brazo ?c ?b) (not (cajas-en-transportador ?t ?nActual)) (cajas-en-transportador ?t ?nAnterior)(increase (total-cost) 1))
+    :parameters (?c - caja ?t - transportador ?d - dron ?s - sala ?nAnterior - num ?nActual - num)
+    :precondition (and (dron-en-sala ?d ?s) (transportador-en-sala ?t ?s) (caja-en-transportador ?c ?t) (dron-libre ?d) (cajas-en-transportador ?t ?nActual) (siguiente ?nAnterior ?nActual) )
+    :effect (and (not (caja-en-transportador ?c ?t)) (not (dron-libre ?d)) (caja-en-dron ?c ?d) (not (cajas-en-transportador ?t ?nActual)) (cajas-en-transportador ?t ?nAnterior)(increase (total-cost) 1))
 )
 
 (:action recogerCaja
-    :parameters (?c - caja ?b - brazo ?d - dron ?s - sala)
-    :precondition (and (dron-en-sala ?d ?s) (brazo-libre ?b) (caja-en-sala ?c ?s) (brazo-de-dron ?b ?d))
-    :effect (and (not (caja-en-sala ?c ?s)) (caja-en-brazo ?c ?b) (not (brazo-libre ?b))(increase (total-cost) 1))
+    :parameters (?c - caja ?d - dron ?s - sala)
+    :precondition (and (dron-en-sala ?d ?s) (dron-libre ?d) (caja-en-sala ?c ?s))
+    :effect (and (not (caja-en-sala ?c ?s)) (caja-en-dron ?c ?d) (not (dron-libre ?d))(increase (total-cost) 1))
 )
 
 (:action entregarCaja
-    :parameters (?c - caja ?b - brazo ?d - dron ?p - persona ?s - sala ?co - contenido)
-    :precondition (and (caja-en-brazo ?c ?b) (contenido-en-caja ?co ?c) (persona-en-sala ?p ?s) (dron-en-sala ?d ?s) (brazo-de-dron ?b ?d))  
-    :effect (and (not (caja-en-brazo ?c ?b)) (persona-con-contenido ?p ?co) (brazo-libre ?b)(increase (total-cost) 1))    
+    :parameters (?c - caja ?d - dron ?p - persona ?s - sala ?co - contenido)
+    :precondition (and (caja-en-dron ?c ?d) (contenido-en-caja ?co ?c) (persona-en-sala ?p ?s) (dron-en-sala ?d ?s))  
+    :effect (and (not (caja-en-dron ?c ?d)) (persona-con-contenido ?p ?co) (dron-libre ?d)(increase (total-cost) 1))    
 )
 
 

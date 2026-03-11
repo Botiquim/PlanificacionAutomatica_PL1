@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 
-# EJERCICIO 2.2: Generador de Problemas en Python (Con Transportador, Números y Costes)
-
 from optparse import OptionParser
 import random
 import math
@@ -10,209 +8,124 @@ import sys
 content_types = ["comida", "medicina"]
 
 def distance(location_coords, location_num1, location_num2):
-    x1 = location_coords[location_num1][0]
-    y1 = location_coords[location_num1][1]
-    x2 = location_coords[location_num2][0]
-    y2 = location_coords[location_num2][1]
+    x1, y1 = location_coords[location_num1]
+    x2, y2 = location_coords[location_num2]
     return math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2)
 
-def flight_cost(location_coords, location_num1, location_num2):
-    return int(distance(location_coords, location_num1, location_num2)) + 1
+def flight_cost(location_coords, idx1, idx2):
+    # Los costes deben ser enteros no negativos segun el enunciado
+    return int(distance(location_coords, idx1, idx2)) + 1
 
 def setup_content_types(options):
     while True:
         num_crates_with_contents = []
         crates_left = options.crates
         for x in range(len(content_types) - 1):
-            types_after_this = len(content_types) - x - 1
-            max_now = crates_left - types_after_this
-            num = random.randint(1, max_now)
+            num = random.randint(1, crates_left - (len(content_types) - x - 1))
             num_crates_with_contents.append(num)
             crates_left -= num
         num_crates_with_contents.append(crates_left)
-
-        maxgoals = sum(min(num_crates, options.persons) for num_crates in num_crates_with_contents)
-
-        if options.goals <= maxgoals:
-            break
-
-    print()
-    print("Tipos\tCantidades")
-    for x in range(len(num_crates_with_contents)):
-        if num_crates_with_contents[x] > 0:
-            print(content_types[x] + "\t " + str(num_crates_with_contents[x]))
+        maxgoals = sum(min(num, options.persons) for num in num_crates_with_contents)
+        if options.goals <= maxgoals: break
 
     crates_with_contents = []
     counter = 1
     for x in range(len(content_types)):
-        crates = []
-        for y in range(num_crates_with_contents[x]):
-            crates.append("caja" + str(counter))
-            counter += 1
+        crates = ["caja" + str(counter + y) for y in range(num_crates_with_contents[x])]
+        counter += num_crates_with_contents[x]
         crates_with_contents.append(crates)
-
     return crates_with_contents
 
 def setup_location_coords(options):
-    location_coords = [(0, 0)]  
-    for x in range(1, options.locations + 1):
-        location_coords.append((random.randint(1, 200), random.randint(1, 200)))
-
-    print("Posiciones de las salas:", location_coords)
-    return location_coords
+    # El indice 0 es el deposito (0,0)
+    coords = [(0, 0)]
+    for _ in range(options.locations):
+        coords.append((random.randint(1, 200), random.randint(1, 200)))
+    return coords
 
 def setup_person_needs(options, crates_with_contents):
-    need = [[False for i in range(len(content_types))] for j in range(options.persons)]
-    goals_per_contents = [0 for i in range(len(content_types))]
-
-    for goalnum in range(options.goals):
+    need = [[False for _ in content_types] for _ in range(options.persons)]
+    goals_per_contents = [0 for _ in content_types]
+    for _ in range(options.goals):
         generated = False
         while not generated:
-            rand_person = random.randint(0, options.persons - 1)
-            rand_content = random.randint(0, len(content_types) - 1)
-            if (goals_per_contents[rand_content] < len(crates_with_contents[rand_content])
-                    and not need[rand_person][rand_content]):
-                need[rand_person][rand_content] = True
-                goals_per_contents[rand_content] += 1
+            p, c = random.randint(0, options.persons-1), random.randint(0, len(content_types)-1)
+            if goals_per_contents[c] < len(crates_with_contents[c]) and not need[p][c]:
+                need[p][c] = True
+                goals_per_contents[c] += 1
                 generated = True
     return need
 
-
 def main():
-    parser = OptionParser(usage='python generator.py [-help] opciones...')
-    parser.add_option('-d', '--drones', metavar='NUM', dest='drones', action='store', type=int, help='el número de drones')
-    parser.add_option('-r', '--carriers', metavar='NUM', type=int, dest='carriers', help='el número de carriers (usa 0)')
-    parser.add_option('-l', '--locations', metavar='NUM', type=int, dest='locations', help='el número de salas')
-    parser.add_option('-p', '--persons', metavar='NUM', type=int, dest='persons', help='el número de personas')
-    parser.add_option('-c', '--crates', metavar='NUM', type=int, dest='crates', help='el número de cajas')
-    parser.add_option('-g', '--goals', metavar='NUM', type=int, dest='goals', help='el número de metas')
-
+    parser = OptionParser()
+    parser.add_option('-d', '--drones', type=int, dest='drones')
+    parser.add_option('-l', '--locations', type=int, dest='locations')
+    parser.add_option('-p', '--persons', type=int, dest='persons')
+    parser.add_option('-c', '--crates', type=int, dest='crates')
+    parser.add_option('-g', '--goals', type=int, dest='goals')
     (options, args) = parser.parse_args()
 
-    if options.drones is None or options.carriers is None or options.locations is None or options.persons is None or options.crates is None or options.goals is None:
-        print("Faltan argumentos. Usa --help para más ayuda.")
+    if None in [options.drones, options.locations, options.persons, options.crates, options.goals]:
+        print("Faltan argumentos. Use --help.")
         sys.exit(1)
 
-    print("Drones\t\t", options.drones)
-    print("Carriers\t", options.carriers)
-    print("Salas\t\t", options.locations)
-    print("Personas\t", options.persons)
-    print("Cajas\t\t", options.crates)
-    print("Metas\t\t", options.goals)
-
-    dron = []
-    persona = []
-    caja = []
-    sala = []
-
-    sala.append("depot")
-    for x in range(options.locations):
-        sala.append("loc" + str(x + 1))
-    for x in range(options.drones):
-        dron.append("dron" + str(x + 1))
-    for x in range(options.persons):
-        persona.append("persona" + str(x + 1))
-    for x in range(options.crates):
-        caja.append("caja" + str(x + 1))
+    # Nombres de objetos (Sincronizados con PDDL)
+    salas = ["deposito"] + ["sala" + str(i+1) for i in range(options.locations)]
+    drones = ["dron" + str(i+1) for i in range(options.drones)]
     
     crates_with_contents = setup_content_types(options)
     location_coords = setup_location_coords(options)
     need = setup_person_needs(options, crates_with_contents)
 
-    # Cambio en el nombre para diferenciarlo
-    problem_name = "CajasyHeridos_P2.2_" + str(options.drones) + "_r" + str(options.carriers) + \
-                   "_l" + str(options.locations) + "_p" + str(options.persons) + "_c" + str(options.crates) + \
-                   "_g" + str(options.goals)
-
-    with open(problem_name + ".pddl", 'w') as f:
-        f.write("(define (problem " + problem_name + ")\n")
-        f.write("(:domain CajasyHeridosSegundaParteApartadoDos)\n") 
+    filename = f"Problema_V22_d{options.drones}_l{options.locations}.pddl"
+    with open(filename, 'w') as f:
+        f.write(f"(define (problem {filename[:-5]})\n(:domain CajasyHeridosSegundaParteApartadoDos)\n")
+        
+        # --- OBJETOS ---
         f.write("(:objects\n")
-
-        # 1. OBJETOS MODIFICADOS
-        for x in dron:
-            f.write("\t" + x + " - dron\n")
-            f.write("\t" + x + "_brazo1 - brazo\n") # Solo 1 brazo por dron
-
-        # Añadimos explícitamente el transportador
-        f.write("\tt1 - transportador\n")
-
-        # Añadimos los objetos numéricos del 0 al 4
-        f.write("\tn0 n1 n2 n3 n4 - num\n")
-
-        for x in sala:
-            f.write("\t" + x + " - sala\n")
-
-        for x in caja:
-            f.write("\t" + x + " - caja\n")
-
-        for x in content_types:
-            f.write("\t" + x + " - contenido\n")
-
-        for x in persona:
-            f.write("\t" + x + " - persona\n")
-
+        for d in drones: f.write(f"\t{d} - dron\n")
+        f.write("\tt1 - transportador\n\tn0 n1 n2 n3 n4 - num\n")
+        for s in salas: f.write(f"\t{s} - sala\n")
+        for x in range(1, options.crates + 1): f.write(f"\tcaja{x} - caja\n")
+        for ct in content_types: f.write(f"\t{ct} - contenido\n")
+        for i in range(1, options.persons + 1): f.write(f"\tpersona{i} - persona\n")
         f.write(")\n")
 
-        # 2. ESTADO INICIAL
+        # --- ESTADO INICIAL ---
         f.write("(:init\n")
+        f.write("\t(= (total-cost) 0)\n")
+        
+        # Costes de vuelo entre todas las salas
+        for i, s1 in enumerate(salas):
+            for j, s2 in enumerate(salas):
+                if i != j:
+                    cost = flight_cost(location_coords, i, j)
+                    f.write(f"\t(= (fly-cost {s1} {s2}) {cost})\n")
 
-        # INICIALIZAR COSTE TOTAL A 0
-        f.write("\t(= (total-cost) 0)\n\n")
+        for d in drones:
+            f.write(f"\t(dron-en-sala {d} deposito)\n\t(dron-libre {d})\n")
+        
+        f.write("\t(transportador-en-sala t1 deposito)\n\t(cajas-en-transportador t1 n0)\n")
+        f.write("\t(siguiente n0 n1) (siguiente n1 n2) (siguiente n2 n3) (siguiente n3 n4)\n")
 
-        for d in dron:
-            f.write("\t(dron-en-sala " + d + " depot)\n")
-            f.write("\t(brazo-libre " + d + "_brazo1)\n")
-            f.write("\t(brazo-de-dron " + d + "_brazo1 " + d + ")\n")
+        for idx, content in enumerate(content_types):
+            for c in crates_with_contents[idx]:
+                f.write(f"\t(caja-en-sala {c} deposito)\n\t(contenido-en-caja {content} {c})\n")
 
-        # Inicializamos la lógica del transportador y los números
-        f.write("\t(transportador-en-sala t1 depot)\n")
-        f.write("\t(cajas-en-transportador t1 n0)\n")
-        f.write("\t(siguiente n0 n1)\n")
-        f.write("\t(siguiente n1 n2)\n")
-        f.write("\t(siguiente n2 n3)\n")
-        f.write("\t(siguiente n3 n4)\n")
-
-        for c in caja:
-            f.write("\t(caja-en-sala " + c + " depot)\n")
-
-        for idx_content in range(len(content_types)):
-            contenido_actual = content_types[idx_content]
-            for c in crates_with_contents[idx_content]:
-                f.write("\t(contenido-en-caja " + contenido_actual + " " + c + ")\n")
-
-        salas_sin_deposito = sala[1:] 
-        for p in persona:
-            sala_asignada = random.choice(salas_sin_deposito)
-            f.write("\t(persona-en-sala " + p + " " + sala_asignada + ")\n")
-
-        f.write("\n\t; --- COSTES DE VUELO ENTRE SALAS ---\n")
-        for i in range(len(sala)):
-            for j in range(len(sala)):
-                if i != j: # Generamos el coste de volar de i a j
-                    coste = flight_cost(location_coords, i, j)
-                    f.write("\t(= (fly-cost " + sala[i] + " " + sala[j] + ") " + str(coste) + ")\n")
-
+        for i in range(1, options.persons + 1):
+            f.write(f"\t(persona-en-sala persona{i} {random.choice(salas[1:])})\n")
         f.write(")\n")
 
-        # 3. METAS
+        # --- METAS ---
         f.write("(:goal (and\n")
+        for p_idx in range(options.persons):
+            for c_idx in range(len(content_types)):
+                if need[p_idx][c_idx]:
+                    f.write(f"\t(persona-con-contenido persona{p_idx+1} {content_types[c_idx]})\n")
+        f.write("))\n")
 
-        for x in dron:
-            f.write("\t\t(dron-en-sala " + x + " depot)\n")
-
-        for x in range(options.persons):
-            for y in range(len(content_types)):
-                if need[x][y]:
-                    person_name = persona[x]
-                    content_name = content_types[y]
-                    f.write("\t\t(persona-con-contenido " + person_name + " " + content_name + ")\n")
-
-        f.write("\t))\n")
-
-        # 4. MÉTRICA
-        f.write("\n\t(:metric minimize (total-cost))\n")
-
+        # --- MÉTRICA ---
+        f.write("(:metric minimize (total-cost))\n")
         f.write(")\n")
 
 if __name__ == '__main__':
