@@ -51,6 +51,8 @@ def setup_person_needs(options, crates_with_contents):
 def main():
     parser = OptionParser()
     parser.add_option('-d', '--drones', type=int, dest='drones')
+    parser.add_option('-r', '--carriers', metavar='NUM', type=int, dest='carriers',
+                      help='el número de carriers (portadores), para futuras prácticas; usa 0 para omitirlos')
     parser.add_option('-l', '--locations', type=int, dest='locations')
     parser.add_option('-p', '--persons', type=int, dest='persons')
     parser.add_option('-c', '--crates', type=int, dest='crates')
@@ -60,45 +62,56 @@ def main():
     # Nombres de salas: "deposito" y "salaX" para coincidir con PDDL 
     salas = ["deposito"] + ["sala" + str(i+1) for i in range(options.locations)]
     drones = ["dron" + str(i+1) for i in range(options.drones)]
-    
+    carriers = ["transportador" + str(i+1) for i in range(options.carriers)] if options.carriers > 0 else []
     crates_with_contents = setup_content_types(options)
     need = setup_person_needs(options, crates_with_contents)
 
     problem_name = f"CajasyHeridos_P2_d{options.drones}_l{options.locations}"
+
+    capacidad_max = 4
+
     with open(problem_name + ".pddl", 'w') as f:
         f.write(f"(define (problem {problem_name})\n(:domain CajasyHeridosSegundaParte)\n")
         
         # --- OBJETOS ---
         f.write("(:objects\n")
         for d in drones:
-            f.write(f"\t{d} - dron\n\t{d}_brazo1 - brazo\n") # Se mantiene el tipo brazo para los parámetros [cite: 3, 6]
-        f.write("\tt1 - transportador\n\tn0 n1 n2 n3 n4 - num\n")
+            f.write(f"\t{d} - dron\n") # Eliminado el objeto brazo
+        
+        # Transportadores y Números
+        for i in range(1, options.carriers + 1):
+            f.write(f"\ttransportador{i} - transportador\n")
+        
+        # Generar objetos numéricos hasta la capacidad deseada [cite: 131]
+        f.write("\t" + " ".join([f"n{i}" for i in range(capacidad_max + 1)]) + " - num\n")
+        
         for s in salas: f.write(f"\t{s} - sala\n")
         for x in range(1, options.crates + 1): f.write(f"\tcaja{x} - caja\n")
         for ct in content_types: f.write(f"\t{ct} - contenido\n")
         for i in range(1, options.persons + 1): f.write(f"\tpersona{i} - persona\n")
         f.write(")\n")
-
         # --- ESTADO INICIAL ---
         f.write("(:init\n")
         for d in drones:
             f.write(f"\t(dron-en-sala {d} deposito)\n")
-            f.write(f"\t(dron-libre {d})\n") # Usamos dron-libre en lugar de brazo-libre [cite: 1, 7]
+            f.write(f"\t(dron-libre {d})\n")
         
-        f.write("\t(transportador-en-sala t1 deposito)\n") # 
-        f.write("\t(cajas-en-transportador t1 n0)\n") # 
-        f.write("\t(siguiente n0 n1) (siguiente n1 n2) (siguiente n2 n3) (siguiente n3 n4)\n") # 
-
+        # Inicializar transportadores en el depósito con 0 cajas [cite: 107]
+        for i in range(1, options.carriers + 1):
+            f.write(f"\t(transportador-en-sala transportador{i} deposito)\n")
+            f.write(f"\t(cajas-en-transportador transportador{i} n0)\n")
+        # Definir la secuencia numérica [cite: 135]
+        for i in range(capacidad_max):
+            f.write(f"\t(siguiente n{i} n{i+1})\n")
+        # Cajas en el depósito
         for idx, content in enumerate(content_types):
             for c in crates_with_contents[idx]:
                 f.write(f"\t(caja-en-sala {c} deposito)\n")
-                f.write(f"\t(contenido-en-caja {content} {c})\n") # 
-
+                f.write(f"\t(contenido-en-caja {content} {c})\n")
+        # Personas en salas aleatorias
         for i in range(1, options.persons + 1):
-            # Las personas se asignan a salas que no sean el deposito
             f.write(f"\t(persona-en-sala persona{i} {random.choice(salas[1:])})\n")
         f.write(")\n")
-
         # --- METAS ---
         f.write("(:goal (and\n")
         for p_idx in range(options.persons):
