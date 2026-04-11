@@ -1,0 +1,202 @@
+(define (problem Problema_V22_d1_l10)
+(:domain CajasyHeridosSegundaParteApartadoDos)
+(:objects
+	dron1 - dron
+	t1 - transportador
+	n0 n1 n2 n3 n4 - num
+	deposito - sala
+	sala1 - sala
+	sala2 - sala
+	sala3 - sala
+	sala4 - sala
+	sala5 - sala
+	sala6 - sala
+	sala7 - sala
+	sala8 - sala
+	sala9 - sala
+	sala10 - sala
+	caja1 - caja
+	caja2 - caja
+	caja3 - caja
+	caja4 - caja
+	caja5 - caja
+	caja6 - caja
+	caja7 - caja
+	caja8 - caja
+	caja9 - caja
+	caja10 - caja
+	comida - contenido
+	medicina - contenido
+	persona1 - persona
+	persona2 - persona
+	persona3 - persona
+	persona4 - persona
+	persona5 - persona
+	persona6 - persona
+	persona7 - persona
+	persona8 - persona
+	persona9 - persona
+	persona10 - persona
+)
+(:init
+	(= (total-cost) 0)
+	(= (fly-cost deposito sala1) 183)
+	(= (fly-cost deposito sala2) 70)
+	(= (fly-cost deposito sala3) 125)
+	(= (fly-cost deposito sala4) 225)
+	(= (fly-cost deposito sala5) 72)
+	(= (fly-cost deposito sala6) 189)
+	(= (fly-cost deposito sala7) 111)
+	(= (fly-cost deposito sala8) 88)
+	(= (fly-cost deposito sala9) 209)
+	(= (fly-cost deposito sala10) 220)
+	(= (fly-cost sala1 deposito) 183)
+	(= (fly-cost sala1 sala2) 116)
+	(= (fly-cost sala1 sala3) 171)
+	(= (fly-cost sala1 sala4) 144)
+	(= (fly-cost sala1 sala5) 134)
+	(= (fly-cost sala1 sala6) 66)
+	(= (fly-cost sala1 sala7) 74)
+	(= (fly-cost sala1 sala8) 151)
+	(= (fly-cost sala1 sala9) 69)
+	(= (fly-cost sala1 sala10) 65)
+	(= (fly-cost sala2 deposito) 70)
+	(= (fly-cost sala2 sala1) 116)
+	(= (fly-cost sala2 sala3) 99)
+	(= (fly-cost sala2 sala4) 167)
+	(= (fly-cost sala2 sala5) 31)
+	(= (fly-cost sala2 sala6) 121)
+	(= (fly-cost sala2 sala7) 43)
+	(= (fly-cost sala2 sala8) 60)
+	(= (fly-cost sala2 sala9) 140)
+	(= (fly-cost sala2 sala10) 150)
+	(= (fly-cost sala3 deposito) 125)
+	(= (fly-cost sala3 sala1) 171)
+	(= (fly-cost sala3 sala2) 99)
+	(= (fly-cost sala3 sala4) 123)
+	(= (fly-cost sala3 sala5) 69)
+	(= (fly-cost sala3 sala6) 132)
+	(= (fly-cost sala3 sala7) 118)
+	(= (fly-cost sala3 sala8) 41)
+	(= (fly-cost sala3 sala9) 151)
+	(= (fly-cost sala3 sala10) 167)
+	(= (fly-cost sala4 deposito) 225)
+	(= (fly-cost sala4 sala1) 144)
+	(= (fly-cost sala4 sala2) 167)
+	(= (fly-cost sala4 sala3) 123)
+	(= (fly-cost sala4 sala5) 154)
+	(= (fly-cost sala4 sala6) 78)
+	(= (fly-cost sala4 sala7) 149)
+	(= (fly-cost sala4 sala8) 142)
+	(= (fly-cost sala4 sala9) 81)
+	(= (fly-cost sala4 sala10) 94)
+	(= (fly-cost sala5 deposito) 72)
+	(= (fly-cost sala5 sala1) 134)
+	(= (fly-cost sala5 sala2) 31)
+	(= (fly-cost sala5 sala3) 69)
+	(= (fly-cost sala5 sala4) 154)
+	(= (fly-cost sala5 sala6) 123)
+	(= (fly-cost sala5 sala7) 64)
+	(= (fly-cost sala5 sala8) 30)
+	(= (fly-cost sala5 sala9) 143)
+	(= (fly-cost sala5 sala10) 156)
+	(= (fly-cost sala6 deposito) 189)
+	(= (fly-cost sala6 sala1) 66)
+	(= (fly-cost sala6 sala2) 121)
+	(= (fly-cost sala6 sala3) 132)
+	(= (fly-cost sala6 sala4) 78)
+	(= (fly-cost sala6 sala5) 123)
+	(= (fly-cost sala6 sala7) 89)
+	(= (fly-cost sala6 sala8) 127)
+	(= (fly-cost sala6 sala9) 20)
+	(= (fly-cost sala6 sala10) 36)
+	(= (fly-cost sala7 deposito) 111)
+	(= (fly-cost sala7 sala1) 74)
+	(= (fly-cost sala7 sala2) 43)
+	(= (fly-cost sala7 sala3) 118)
+	(= (fly-cost sala7 sala4) 149)
+	(= (fly-cost sala7 sala5) 64)
+	(= (fly-cost sala7 sala6) 89)
+	(= (fly-cost sala7 sala8) 87)
+	(= (fly-cost sala7 sala9) 105)
+	(= (fly-cost sala7 sala10) 113)
+	(= (fly-cost sala8 deposito) 88)
+	(= (fly-cost sala8 sala1) 151)
+	(= (fly-cost sala8 sala2) 60)
+	(= (fly-cost sala8 sala3) 41)
+	(= (fly-cost sala8 sala4) 142)
+	(= (fly-cost sala8 sala5) 30)
+	(= (fly-cost sala8 sala6) 127)
+	(= (fly-cost sala8 sala7) 87)
+	(= (fly-cost sala8 sala9) 147)
+	(= (fly-cost sala8 sala10) 162)
+	(= (fly-cost sala9 deposito) 209)
+	(= (fly-cost sala9 sala1) 69)
+	(= (fly-cost sala9 sala2) 140)
+	(= (fly-cost sala9 sala3) 151)
+	(= (fly-cost sala9 sala4) 81)
+	(= (fly-cost sala9 sala5) 143)
+	(= (fly-cost sala9 sala6) 20)
+	(= (fly-cost sala9 sala7) 105)
+	(= (fly-cost sala9 sala8) 147)
+	(= (fly-cost sala9 sala10) 17)
+	(= (fly-cost sala10 deposito) 220)
+	(= (fly-cost sala10 sala1) 65)
+	(= (fly-cost sala10 sala2) 150)
+	(= (fly-cost sala10 sala3) 167)
+	(= (fly-cost sala10 sala4) 94)
+	(= (fly-cost sala10 sala5) 156)
+	(= (fly-cost sala10 sala6) 36)
+	(= (fly-cost sala10 sala7) 113)
+	(= (fly-cost sala10 sala8) 162)
+	(= (fly-cost sala10 sala9) 17)
+	(dron-en-sala dron1 deposito)
+	(dron-libre dron1)
+	(transportador-en-sala t1 deposito)
+	(cajas-en-transportador t1 n0)
+	(siguiente n0 n1) (siguiente n1 n2) (siguiente n2 n3) (siguiente n3 n4)
+	(caja-en-sala caja1 deposito)
+	(contenido-en-caja comida caja1)
+	(caja-en-sala caja2 deposito)
+	(contenido-en-caja comida caja2)
+	(caja-en-sala caja3 deposito)
+	(contenido-en-caja comida caja3)
+	(caja-en-sala caja4 deposito)
+	(contenido-en-caja comida caja4)
+	(caja-en-sala caja5 deposito)
+	(contenido-en-caja comida caja5)
+	(caja-en-sala caja6 deposito)
+	(contenido-en-caja comida caja6)
+	(caja-en-sala caja7 deposito)
+	(contenido-en-caja comida caja7)
+	(caja-en-sala caja8 deposito)
+	(contenido-en-caja medicina caja8)
+	(caja-en-sala caja9 deposito)
+	(contenido-en-caja medicina caja9)
+	(caja-en-sala caja10 deposito)
+	(contenido-en-caja medicina caja10)
+	(persona-en-sala persona1 sala3)
+	(persona-en-sala persona2 sala2)
+	(persona-en-sala persona3 sala8)
+	(persona-en-sala persona4 sala8)
+	(persona-en-sala persona5 sala7)
+	(persona-en-sala persona6 sala4)
+	(persona-en-sala persona7 sala4)
+	(persona-en-sala persona8 sala5)
+	(persona-en-sala persona9 sala2)
+	(persona-en-sala persona10 sala5)
+)
+(:goal (and
+	(persona-con-contenido persona1 comida)
+	(persona-con-contenido persona1 medicina)
+	(persona-con-contenido persona2 comida)
+	(persona-con-contenido persona2 medicina)
+	(persona-con-contenido persona3 comida)
+	(persona-con-contenido persona4 comida)
+	(persona-con-contenido persona5 comida)
+	(persona-con-contenido persona7 medicina)
+	(persona-con-contenido persona8 comida)
+	(persona-con-contenido persona9 comida)
+))
+(:metric minimize (total-cost))
+)
